@@ -23,7 +23,7 @@ export DB_USER=morell_app
 read -rsp 'Contraseña MySQL: ' DB_PASSWORD; echo
 export DB_PASSWORD
 mvn clean compile
-mvn exec:java
+mvn compile exec:exec -Dexec.executable=java '-Dexec.args=-cp %classpath com.sena.vista.Main'
 ```
 ## Prueba manual
 1. Insertar: Cliente Prueba, prueba@example.com, 3001234567. Anotar ID generado.
