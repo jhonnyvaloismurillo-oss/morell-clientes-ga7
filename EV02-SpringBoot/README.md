@@ -14,3 +14,6 @@ mvn spring-boot:run
 En otra terminal ejecutar las pruebas de PRUEBAS.md. No publicar claves ni datos reales. API local sin autenticación, no apta para producción.
 Repositorio EV01: https://github.com/jhonnyvaloismurillo-oss/morell-clientes-ga7
 Para preservar EV01, copiar esta carpeta como subcarpeta ev02-spring dentro del repositorio existente, revisar git status, git add ev02-spring, git commit -m "Implementa CRUD REST proveedor EV02", git push. Confirmar rama y enlace final.
+
+## Interfaz Servlet y JSP
+Empaquetar con `mvn clean package` y ejecutar `java -jar target/proveedor-1.0.0.war` con DB_USER y DB_PASSWORD definidos. Abrir http://127.0.0.1:8080/proveedores. El formulario utiliza POST y el listado GET. La API REST conserva el CRUD completo.
