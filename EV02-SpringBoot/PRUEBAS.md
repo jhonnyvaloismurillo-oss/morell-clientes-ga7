@@ -1,4 +1,4 @@
-# Pruebas manuales (resultados esperados, no ejecutados)
+# Pruebas manuales (procedimiento reproducible; resultados reales en el informe)
 En otra terminal:
 ```bash
 URL=http://localhost:8080/api/proveedores
@@ -19,3 +19,5 @@ mysql -u morell_app -p morell_proveedor_demo -e "SELECT * FROM proveedor WHERE i
 ```
 Esperados: GET 200, PUT 200 con cambios, DELETE 204, GET posterior 404 y consulta SQL sin filas. Eliminar solo el registro de prueba. Capturar cada operación y su verificación SQL. Si se cambió el NIT, usar el mismo en PUT.
 Prueba negativa: POST con nit vacío y razonSocial vacía debe devolver 400; repetir POST con NIT existente debe devolver 409. No usar datos reales.
+
+Pruebas negativas: ejecutar antes de DELETE. Prueba web: abrir /proveedores, registrar un NIT ficticio nuevo y verificar el listado y MySQL.

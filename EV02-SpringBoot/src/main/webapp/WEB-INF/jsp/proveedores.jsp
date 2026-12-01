@@ -4,7 +4,7 @@
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Morell Corp | Proveedores</title>
 <style>body{font:16px system-ui,sans-serif;margin:2rem auto;max-width:1000px;padding:0 1rem;color:#20332a;background:#f4f7f5}form,section{background:white;padding:1.5rem;border:1px solid #d1ded5;border-radius:8px;margin-bottom:1rem}label{display:block;margin:.6rem 0}input:not([type=checkbox]){display:block;width:95%;padding:.5rem;border:1px solid #a9b9ae;border-radius:4px}button{background:#17643b;color:white;border:0;padding:.8rem 1.4rem;border-radius:4px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}h1{color:#17643b}</style></head><body>
 <h1>Morell Corp S.A.S. | Proveedores</h1>
-<p>GA7-220501096-AA2-EV02 · Formulario HTML, Servlet y JSP</p>
+<p>GA7-220501096-AA3-EV01 · Formulario HTML, Servlet y JSP</p>
 <c:if test="${not empty mensaje}"><p role="alert"><c:out value="${mensaje}"/></p></c:if>
 <form method="post" action="<c:url value='/proveedores'/>">
 <h2>Registrar proveedor</h2>

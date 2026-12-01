@@ -10,7 +10,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ProveedorWebConfig {
     @Bean
-    ServletRegistrationBean<ProveedorServlet> proveedorServlet(ProveedorService service, Validator validator) {
-        return new ServletRegistrationBean<>(new ProveedorServlet(service, validator), "/proveedores");
+    ServletRegistrationBean<ProveedorServlet> proveedorServlet(
+            ProveedorService service, Validator validator) {
+        return new ServletRegistrationBean<>(
+                new ProveedorServlet(service, validator), "/proveedores");
     }
 }

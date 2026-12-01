@@ -3,7 +3,9 @@ package co.morell.proveedor.web;
 import co.morell.proveedor.entity.Proveedor;
 import co.morell.proveedor.service.ProveedorService;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.*;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Validator;
 import java.io.IOException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -12,6 +14,11 @@ import org.springframework.dao.DataIntegrityViolationException;
 public class ProveedorServlet extends HttpServlet {
     private final ProveedorService service;
     private final Validator validator;
+    /**
+     * Inyecta el servicio y el validador del formulario.
+     * @param service servicio de proveedores
+     * @param validator validador de datos
+     */
     public ProveedorServlet(ProveedorService service, Validator validator) {
         this.service = service;
         this.validator = validator;
@@ -52,6 +59,7 @@ public class ProveedorServlet extends HttpServlet {
     private void mostrar(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setAttribute("proveedores", service.listar());
-        request.getRequestDispatcher("/WEB-INF/jsp/proveedores.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/jsp/proveedores.jsp")
+                .forward(request, response);
     }
 }
