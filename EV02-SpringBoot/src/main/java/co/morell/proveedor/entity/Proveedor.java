@@ -35,6 +35,7 @@ public class Proveedor {
     @Column(name = "contacto", length = 100)
     private String contacto;
     @Size(max = 20)
+    @jakarta.validation.constraints.Pattern(regexp = "^(?:|[+]?[0-9 ()-]*[0-9][0-9 ()-]*)$", message = "Telefono invalido")
     @Column(name = "telefono", length = 20)
     private String telefono;
     @Size(max = 120)

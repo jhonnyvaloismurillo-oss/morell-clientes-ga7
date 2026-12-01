@@ -11,7 +11,7 @@
 <label>NIT <input name="nit" required maxlength="20"></label>
 <label>Razón social <input name="razonSocial" required maxlength="120"></label>
 <label>Contacto <input name="contacto" maxlength="100"></label>
-<label>Teléfono <input name="telefono" maxlength="20"></label>
+<label>Teléfono <input type="tel" name="telefono" maxlength="20" pattern="[+]?[0-9 \(\)\-]*[0-9][0-9 \(\)\-]*" title="Ingrese numeros y separadores telefonicos validos"></label>
 <label>Correo <input name="correo" type="email" maxlength="120"></label>
 <label>Dirección <input name="direccion" maxlength="180"></label>
 <label><input type="checkbox" name="estado" value="true" checked> Activo</label>
