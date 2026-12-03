@@ -1,0 +1,22 @@
+[OK] CP01 Registro valido: esperado 201, recibido 201
+[OK] CP02 Listar proveedores: esperado 200, recibido 200
+[OK] CP03 Consultar proveedor: esperado 200, recibido 200
+[OK] CP04 Actualizar proveedor: esperado 200, recibido 200
+[OK] CP05 NIT duplicado: esperado 409, recibido 409
+[OK] Preparacion proveedor B: esperado 201, recibido 201
+[OK] CP06 Actualizar con NIT ajeno: esperado 409, recibido 409
+[OK] CP07 NIT vacio: esperado 400, recibido 400
+[OK] CP08 Razon social vacia: esperado 400, recibido 400
+[OK] CP09 Correo invalido: esperado 400, recibido 400
+[OK] CP10 Telefono invalido: esperado 400, recibido 400
+[OK] CP11 Proveedor inexistente: esperado 404, recibido 404
+[OK] CP12 Eliminar proveedor: esperado 204, recibido 204
+[OK] CP13 Consultar eliminado: esperado 404, recibido 404
+[OK] CP14 JSON incorrecto: esperado 400, recibido 400
+
+=== LIMPIEZA DE REGISTROS DE PRUEBA ===
+Proveedor de prueba 17: HTTP 404
+Proveedor de prueba 18: HTTP 204
+
+=== RESULTADO FINAL ===
+Comprobaciones aprobadas: 15/15

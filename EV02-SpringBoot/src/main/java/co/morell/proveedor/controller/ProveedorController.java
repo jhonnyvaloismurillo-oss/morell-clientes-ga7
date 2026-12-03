@@ -4,7 +4,6 @@ import co.morell.proveedor.entity.Proveedor;
 import co.morell.proveedor.service.ProveedorService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,10 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.dao.DataIntegrityViolationException;
 import java.util.List;
-import java.util.Map;
 /** API REST local: valida entradas y devuelve estados HTTP. */
 @RestController
 @RequestMapping("/api/proveedores")
@@ -76,14 +72,5 @@ public class ProveedorController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id) {
         service.eliminar(id);
-    }
-    /**
-     * Traduce un conflicto de integridad a HTTP 409.
-     * @return respuesta de conflicto
-     */
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, String>> conflicto() {
-        return ResponseEntity.status(409)
-                .body(Map.of("error", "Conflicto de integridad de datos"));
     }
 }

@@ -25,6 +25,10 @@ public class ProveedorService {
      * @return proveedor persistido
      */
     public Proveedor crear(Proveedor proveedor) {
+        if (repository.existsByNit(proveedor.getNit())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "El NIT ya esta registrado");
+        }
         return repository.saveAndFlush(proveedor);
     }
     /**
@@ -54,6 +58,11 @@ public class ProveedorService {
      */
     public Proveedor actualizar(Long id, Proveedor datos) {
         Proveedor proveedor = consultar(id);
+
+        if (repository.existsByNitAndIdProveedorNot(datos.getNit(), id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "El NIT pertenece a otro proveedor");
+        }
         proveedor.setNit(datos.getNit());
         proveedor.setRazonSocial(datos.getRazonSocial());
         proveedor.setContacto(datos.getContacto());
